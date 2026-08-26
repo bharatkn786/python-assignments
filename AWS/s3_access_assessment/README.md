@@ -118,7 +118,8 @@ Cross-account access was successfully configured: the friend's account can list,
 
 
 **5. Friend's terminal — CLI test from their AWS account**
-<img width="1600" height="900" alt="WhatsApp Image 2026-08-23 at 6 34 48 PM" src="https://github.com/user-attachments/assets/fbd88b4d-f8d7-40ac-af7e-3382146f4e57" />
+<img width="1600" height="900" alt="WhatsApp Image 2026-08-23 at 7 39 21 PM" src="https://github.com/user-attachments/assets/cc8f8d95-0884-4e83-98fb-038213e405a5" />
+
 
 ```
 aws configure
