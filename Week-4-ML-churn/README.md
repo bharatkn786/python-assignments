@@ -35,7 +35,16 @@ week4-churn/
 3. Run **predict_model.ipynb** to load that saved pipeline and predict on new customers.
 4. **spark_feature_engineering.ipynb** is optional — it just shows two of the same steps done in PySpark.
 
-I have kept `feature_engineer.py` in the same folder as the notebooks — it's needed to load the saved model.
+I have kept feature_engineer.py in the same folder as the notebooks — it's needed to load the saved model.
+
+
+**Note: Built for Databricks**
+
+These notebooks were developed and run in Databricks, so a few things won't work as-is outside that environment:
+- **File paths** — train_model.ipynb and predict_model.ipynb read the CSV and the saved pipeline from Databricks paths (/Volumes/..., /Workspace/...) instead of the local files sitting in this repo. To run locally, swap these for relative paths, e.g. "Telco-Customer-Churn.csv" and "churn_pipeline.joblib".
+- **display()** — used in predict_model.ipynb to show the results table. It's a Databricks-only function. Locally, replace it with print(results...) or just leave the DataFrame as the last line of the cell in Jupyter.
+- **spark session** — spark_feature_engineering.ipynb uses a spark variable that Databricks provides automatically. Running it elsewhere needs a SparkSession created first: from pyspark.sql import SparkSession; spark = SparkSession.builder.getOrCreate().
+- **MLflow experiment path** — train_model.ipynb logs to a Databricks workspace path (/Users/.../churn-prediction-experiment). Outside Databricks, either remove the MLflow section or point it at a local tracking URL
 
 ## Notebook 1 — Train & Save
 
@@ -89,12 +98,6 @@ Groups a number into ranges — like turning tenure into "New," "Medium-term," a
 
 ### Interaction Features
 Combines two columns into one new feature — like **HasStreamingServices from StreamingTV OR StreamingMovies**. Good when the combination matters more than either column alone. Risk: adding too many can add noise and cause overfitting.
-
-### Ratio Features
-Divides one number by another, like charges per month of tenure. Good for comparing things fairly across different scales. Risk: dividing by zero (e.g. tenure = 0) breaks the calculation unless handled carefully.
-
-### Date / Time Features
-Pulls out parts of a date, like month or day of week. Good for spotting patterns tied to time. Risk: some time values wrap around (December to January), so they need special handling or the model reads them as far apart.
 
 ### Target Leakage
 When a feature accidentally includes information the model shouldn't have at prediction time — like using the target itself, or fitting something on data it shouldn't see. In this project, **Churn and customerID** are dropped before training, and the train/val/test splits are kept separate from the start. Risk: it's easy to do by accident and makes results look better than they really are.
